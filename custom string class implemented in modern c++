@@ -1,0 +1,527 @@
+#include<iostream>
+using namespace std;
+class String
+ {
+         char *s;
+         public:
+         String()
+         {
+                 s=new char[100];
+                 s[0]='\0';
+         }
+ 
+         String(const char*p)
+         {
+                 int len,i;
+                 for(len=0;p[len];len++);
+                 s=new char[len+1];
+                 for(i=0;p[i];i++)
+                 {
+                         s[i]=p[i];
+                 }
+                 s[i]='\0';
+         }
+ 
+ 
+         String(const String &t)
+         {
+                 int len,i;
+                 for(len=0;t.s[len];len++);
+                 s=new char[len+1];
+                 for(i=0;t.s[i];i++)
+                 {
+                         s[i]=t.s[i];
+                 }
+                 s[i]='\0';
+         }
+ 
+          String& operator=(const String &t)
+         {
+                 if(this == &t) 
+                          return *this;
+                  delete[] s;
+  
+                  int len,i;
+                  for(len=0;t.s[len];len++);
+  
+                  s=new char[len+1];
+                  for(i=0;t.s[i];i++)
+                  {
+                          s[i]=t.s[i];
+                  }
+                  s[i]='\0';
+                  return *this;
+ 
+          }
+  
+          char &operator[](int i)
+          {
+                  cout<<"[]overloaded"<<endl;
+                  return s[i];
+          }
+  
+          String operator+(const String &t)
+          {
+                  int i,j,len1,len2;
+  
+                  for(len1=0; s[len1]; len1++);
+                  for(len2=0; t.s[len2]; len2++);
+  
+                  String temp;
+  
+                  delete[] temp.s;
+                  temp.s = new char[len1+len2+1];
+  
+                  for(i=0; s[i]; i++)
+                  {
+                          temp.s[i] = s[i];
+                  }
+  
+                  for(j=0; t.s[j]; j++)
+                  {
+                          temp.s[i+j] = t.s[j];
+                  }
+  
+                  temp.s[i+j] = '\0';
+           
+                  return temp;
+          }
+  
+          ~String()
+          {
+                  delete[] s;
+          }
+  
+  
+          friend istream& operator>>(istream&, String&);
+          friend ostream& operator<<(ostream&, const String&);
+          bool operator>(const String &t);
+          bool operator<(const String &t);
+         bool operator>=(const String &t);
+         bool operator<=(const String &t);
+         bool operator==(const String &t);
+         bool operator!=(const String &t);
+ };
+ 
+ 
+ istream& operator>>(istream &in, String &t)
+ {
+         cout << "operator >>" << endl;
+ 
+         char temp[100];
+         in >> temp;
+ 
+         int len, i;
+         for(len = 0; temp[len]; len++);
+ 
+         delete[] t.s;
+ 
+         t.s = new char[len + 1];
+ 
+         for(i = 0; temp[i]; i++)
+                 t.s[i] = temp[i];
+ 
+         t.s[i] = '\0';
+                                                                                                                                                                                                                                                                                                                              1,1           Top
+        return in;
+ }
+ 
+ ostream& operator<<(ostream &out, const String &t)
+ {
+         cout << "operator <<" << endl;
+ 
+ 
+         out << t.s;
+ 
+         return out;
+ }
+ 
+ bool String::operator >(const String&t)
+ {
+         int i;
+         for(i=0;s[i]&&t.s[i];i++)
+         {
+                 if(s[i]>t.s[i])
+                         return true;
+                 if(s[i]<t.s[i])
+                         return false;
+         }
+ 
+         if(s[i]!='\0') 
+                 return true;
+         else
+                 return false;
+ }
+ 
+ 
+ bool String::operator <(const String&t)
+ {
+         int i;
+         for(i=0;s[i]&&t.s[i];i++)
+         {
+                 if(s[i]<t.s[i])
+                         if(s[i]<t.s[i])
+                                 return true;
+                 if(s[i]>t.s[i])
+                         return false;
+         }
+ 
+         if(s[i]=='\0'&&t.s[i]!='\0')
+                 return true;
+         else
+                 return false;
+ }
+ 
+ 
+ bool String::operator >=(const String &t)
+ {
+         int i;
+         for(i=0;s[i]&&t.s[i];i++)
+         {
+                 if(s[i]>t.s[i])
+                         return true;
+                 if(s[i]<t.s[i])
+                         return false;
+         }
+ 
+         if(s[i]=='\0' && t.s[i]=='\0')
+                 return true;
+ 
+         if(s[i]!='\0')
+                 return true;
+         else
+                 return false;
+ }
+ 
+ 
+ bool String::operator <=(const String &t)
+ {
+         int i;
+         for(i=0;s[i]&&t.s[i];i++)
+         {
+                 if(s[i]<t.s[i])
+                         return true;
+                 if(s[i]>t.s[i])
+                         return false;
+         }
+ 
+         if(s[i]=='\0' && t.s[i]=='\0')
+                 return true;
+ 
+         if(s[i]=='\0')
+                 return true;
+         else
+                 return false;
+ }
+ 
+ 
+ bool String::operator ==(const String &t)
+ {
+         int i;
+         for(i=0; s[i] && t.s[i]; i++)
+         {
+                 if(s[i] != t.s[i])
+                         return false;
+         }
+ 
+        if(s[i] == '\0' && t.s[i] == '\0')
+                 return true;
+         else
+                 return false;
+ }
+ 
+ 
+ bool String::operator !=(const String &t)
+ {
+         int i;
+         for(i=0; s[i] && t.s[i]; i++)
+         {
+                 if(s[i] != t.s[i])
+                         return true;
+         }
+ 
+         if(s[i] == '\0' && t.s[i] == '\0')
+                 return false;
+   else
+                 return true;
+ }
+ 
+ 
+ void strcpy(const char*s, char*d)
+ {
+         int i;
+         for(i=0;s[i];i++)
+                 d[i]=s[i];
+         d[i]='\0';
+ }
+ 
+ void strncpy(const char*s, char*d,int n)
+ {
+         int i;
+         for(i=0;i<n && s[i];i++)
+                 d[i]=s[i];
+         d[i]='\0';
+ }
+ 
+ int strcmp(const char*s1,const char*s2)
+ {
+         int i;
+         for(i=0;s1[i]||s2[i];i++)
+         {
+                 if(s1[i]!=s2[i])
+                         return 1;
+         }
+         return 0;
+ }
+  int strncmp(const char*s1,const char*s2,int n)
+ {
+         int i;
+         for(i=0;i<n && (s1[i]||s2[i]);i++)
+         {
+                 if(s1[i]!=s2[i])
+                         return 1;
+         }
+         return 0;
+ }
+ 
+ char *strcat(char*p,char*q)
+ {
+         int i,j,len;
+         for(len=0;q[len];len++);
+         for(i=0,j=len;p[i];i++,j++)
+         {
+ 
+                 q[j]=p[i];
+         }
+         q[j]='\0';
+         return q;
+ }
+ 
+ 
+ char *strncat(char*p,char*q,int n)
+ {
+         int i,j,len;
+         for(len=0;q[len];len++);
+         for(i=0,j=len;i<n && p[i];i++,j++)
+         {
+                 q[j]=p[i];
+         }
+         q[j]='\0';
+         return q;
+ }
+ 
+ 
+ void strrev(char*p)
+ {
+         int i,len,j;
+         char temp;
+         for(len=0;p[len];len++);
+         for(i=0,j=len-1;i<j;i++,j--)
+         {
+                 temp=p[i];
+                 p[i]=p[j];
+                 p[j]=temp;
+         }
+ }
+ 
+ void strupr(char *p)
+ {
+         int i;
+         for(i=0;p[i];i++)
+         {
+                 if(p[i]>='a' && p[i]<='z')
+                 {
+                         p[i]=p[i]-32;
+                 }
+         }
+ }
+ 
+void strlwr(char *p)
+ {
+         int i;
+         for(i=0;p[i];i++)
+         {
+                 if(p[i]>='A' && p[i]<='Z')
+                 {
+                         p[i]=p[i]+32;
+                 }
+         }
+ }
+ 
+ 
+ char*strchr(const char*p,char ch)
+ {
+         int i;
+         for(i=0;p[i];i++)
+         {
+                 if(p[i]==ch)
+                         return (char*)p+i;
+         }
+        return 0;
+ }
+
+ char*strrchr(const char*p,char ch)
+ {
+         int i;
+         char*res=0;
+         for(i=0;p[i];i++)
+         {
+                 if(p[i]==ch)
+                         res=(char*)p+i;
+         }
+         return res;
+ }
+ 
+ char *mystrstr(char*m,char*s)
+ {
+         int i,j;
+         if(s[0]=='\0')
+                 return m;
+ 
+         for(i=0;m[i];i++)
+         {
+                 j=0;
+                 if(m[i]==s[j])
+                 {
+                         for(j=1;s[j] && m[i+j];j++)
+                         {
+                                 if(m[i+j]!=s[j])
+                                         break;
+                         }
+ 
+                         if(s[j]=='\0')
+                         {
+                                 //printf("present\n");
+                                 return &m[i];
+                         }
+                 }
+         }
+ 
+         //printf("Not present\n");
+         return NULL;
+ }
+ 
+ int strlen(const char*p)
+ {
+         int i;
+         for(i=0;p[i];i++);
+         return i;
+ }
+ 
+ 
+ int main()
+ {
+         string s1,s2,s3;
+ 
+         cout<<"Enter string 1: ";
+         cin>>s1;
+ 
+         cout<<"Enter string 2: ";
+         cin>>s2;
+ 
+         cout<<"\n--- STRING CLASS OPERATORS ---"<<endl;
+ 
+         cout<<"s1 = "<<s1<<endl;
+         cout<<"s2 = "<<s2<<endl;
+ 
+         // Assignment operator
+         s3=s1;
+         cout<<"Assignment: "<<s3<<endl;
+ 
+         // Subscript operator
+         cout<<"s1[1] = "<<s1[1]<<endl;
+ 
+         // Concatenation operator
+         s3=s1+s2;
+         cout<<"Addition: "<<s3<<endl;
+  // Comparison operators
+         cout<<"s1 > s2  : "<<(s1>s2)<<endl;
+         cout<<"s1 < s2  : "<<(s1<s2)<<endl;
+         cout<<"s1 >= s2 : "<<(s1>=s2)<<endl;
+         cout<<"s1 <= s2 : "<<(s1<=s2)<<endl;
+         cout<<"s1 == s2 : "<<(s1==s2)<<endl;
+         cout<<"s1 != s2 : "<<(s1!=s2)<<endl;
+ 
+ 
+         cout<<"\n--- STRING FUNCTIONS ---"<<endl;
+ 
+         char a[100],b[100],c[200];
+         char d[100],ch;
+ 
+         cout<<"Enter first string: ";
+         cin>>a;
+ 
+         cout<<"Enter second string: ";
+         cin>>b;
+ 
+         // strcpy
+         strcpy(a,c);
+         cout<<"strcpy: "<<c<<endl;
+ 
+         // strncpy
+         strncpy(a,c,3);
+         cout<<"strncpy: "<<c<<endl;
+ 
+         // strcmp
+         cout<<"strcmp: "<<strcmp(a,b)<<endl;
+ 
+         // strncmp
+         cout<<"strncmp: "<<strncmp(a,b,3)<<endl;
+ 
+         // strcat
+         strcpy(a,c);
+         strcat(b,c);
+         cout<<"strcat: "<<c<<endl;
+ 
+         // strncat
+         strcpy(a,c);
+         strncat(b,c,2);
+         cout<<"strncat: "<<c<<endl;
+ 
+         // strrev
+         strcpy(a,c);
+         strrev(c);
+         cout<<"strrev: "<<c<<endl;
+ 
+         // strupr
+         strcpy(a,c);
+         strupr(c);
+         cout<<"strupr: "<<c<<endl;
+ 
+         // strlwr
+         strcpy(a,c);
+         strlwr(c);
+         cout<<"strlwr: "<<c<<endl;
+ 
+         // strchr and strrchr
+         cout<<"Enter character to search: ";
+         cin>>ch;
+         if(strchr(a,ch))
+                 cout<<"strchr: "<<strchr(a,ch)<<endl;
+         else
+                 cout<<"Character not present in strchr"<<endl;
+ 
+         if(strrchr(a,ch))
+                 cout<<"strrchr: "<<strrchr(a,ch)<<endl;
+         else
+                 cout<<"Character not present in strrchr"<<endl;
+ 
+         // strstr
+         cout<<"Enter substring to search: ";
+         cin>>d;
+ 
+         char *res = mystrstr(a,d);
+ 
+         if(res != NULL)
+                 cout<<"strstr: "<<res<<endl;
+         else
+                 cout<<"strstr: Not present"<<endl;
+ 
+ 
+         // strlen
+         cout<<"strlen: "<<strlen(a)<<endl;
+ 
+         return 0;
+ }
+                               
+                         
